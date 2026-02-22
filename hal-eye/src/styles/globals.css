@@ -1,0 +1,105 @@
+/* HAL Eye — Global Styles */
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: #000000;
+  color: #cccccc;
+  font-family:
+    "SF Mono", "Fira Code", "Cascadia Code", "JetBrains Mono",
+    "Consolas", "Liberation Mono", "Courier New", monospace;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Hide all scrollbars */
+::-webkit-scrollbar {
+  display: none;
+}
+* {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Overlay base styles */
+.overlay {
+  position: absolute;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.overlay-interactive {
+  pointer-events: auto;
+}
+
+/* Status bar at top */
+.status-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.7) 0%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  z-index: 10;
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* Chat overlay at bottom-right */
+.chat-overlay {
+  position: absolute;
+  bottom: 80px;
+  right: 20px;
+  width: 360px;
+  max-height: 280px;
+  overflow-y: auto;
+  z-index: 10;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* Waveform at bottom center */
+.waveform-container {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 3px;
+  height: 40px;
+}
+
+/* Fade-in animation */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.fade-in {
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+/* Subtle glow for text elements */
+.glow-text {
+  text-shadow: 0 0 8px currentColor;
+}

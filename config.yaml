@@ -1,0 +1,45 @@
+hal:
+  name: "HAL"
+  log_level: "INFO"
+  log_format: "console"
+
+  voice:
+    enabled: false  # Enable when audio hardware is connected
+    wake_word: "hey_jarvis"
+    stt_model: "large-v3"
+    stt_device: "cuda"
+    stt_compute_type: "float16"
+    tts_model: "en_US-lessac-medium"
+    silence_threshold: 0.5
+    max_record_seconds: 15
+
+  brain:
+    ollama:
+      host: "http://localhost:11434"
+      model: "llama3.1:8b-instruct-q4_K_M"
+      timeout: 30
+    claude:
+      model: "claude-sonnet-4-20250514"
+      max_tokens: 4096
+      timeout: 60
+    router:
+      strategy: "keyword"
+
+  mqtt:
+    host: "localhost"
+    port: 1883
+    topic_prefix: "hal"
+
+  devices:
+    discovery_interval: 300
+
+  plugins:
+    enabled:
+      - simulated
+
+  api:
+    host: "0.0.0.0"
+    port: 8001
+
+  database:
+    path: "hal.db"
